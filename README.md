@@ -61,6 +61,35 @@ Collezione di blueprint per automazioni Home Assistant, organizzate per categori
   Associa azioni a pressione singola, lunga, doppia e tripla su due entità evento.
   Riconosce doppie e triple pressioni entro una finestra temporale configurabile.
 
+## Importare un blueprint in Home Assistant
+
+In Home Assistant:
+
+1. Apri **Impostazioni > Automazioni e scene > Blueprint**.
+2. Seleziona **Importa blueprint**.
+3. Incolla l'URL diretto `raw.githubusercontent.com` del blueprint.
+4. Seleziona **Anteprima blueprint**, verifica nome e input, quindi conferma con
+   **Importa blueprint**.
+
+Per creare un'automazione dal blueprint importato, apri nuovamente la pagina
+**Blueprint**, seleziona il blueprint dall'elenco e premi **Crea automazione**.
+La modifica degli input e delle entità deve essere fatta nella nuova automazione,
+non nel file originale del blueprint.
+
+È possibile usare anche i link automatici riportati sotto: essi aprono la pagina
+**Importa blueprint** in Home Assistant tramite My Home Assistant. Il pulsante
+funziona solo se My Home Assistant è configurato per puntare alla propria istanza.
+
+| Blueprint | Link diretto | Importa |
+|---|---|---|
+| Controller IKEA BILRESA E2489 | [File YAML](https://raw.githubusercontent.com/napalmz/ha-blueprints/main/blueprints/controllers/ikea-e2489-matter.yaml) | [Importa in HA](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fnapalmz%2Fha-blueprints%2Fmain%2Fblueprints%2Fcontrollers%2Bikea-e2489-matter.yaml) |
+| Controller IKEA BILRESA E2490 | [File YAML](https://raw.githubusercontent.com/napalmz/ha-blueprints/main/blueprints/controllers/ikea-e2490-matter.yaml) | [Importa in HA](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fnapalmz%2Fha-blueprints%2Fmain%2Fblueprints%2Fcontrollers%2Bikea-e2490-matter.yaml) |
+| Hook UHB Cover | [File YAML](https://raw.githubusercontent.com/napalmz/ha-blueprints/main/blueprints/hooks/hook-uhb-cover.yaml) | [Importa in HA](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fnapalmz%2Fha-blueprints%2Fmain%2Fblueprints%2Fhooks%2Fhook-uhb-cover.yaml) |
+| Hook UHB Light | [File YAML](https://raw.githubusercontent.com/napalmz/ha-blueprints/main/blueprints/hooks/hook-uhb-light.yaml) | [Importa in HA](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fnapalmz%2Fha-blueprints%2Fmain%2Fblueprints%2Fhooks%2Fhook-uhb-light.yaml) |
+| Hook UHB Media Player | [File YAML](https://raw.githubusercontent.com/napalmz/ha-blueprints/main/blueprints/hooks/hook-uhb-media_player.yaml) | [Importa in HA](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fnapalmz%2Fha-blueprints%2Fmain%2Fblueprints%2Fhooks%2Fhook-uhb-media_player.yaml) |
+| Allerta perdite IKEA KLIPPBOK | [File YAML](https://raw.githubusercontent.com/napalmz/ha-blueprints/main/blueprints/generic/ikea-klippbok-leak-detector.yaml) | [Importa in HA](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fnapalmz%2Fha-blueprints%2Fmain%2Fblueprints%2Fgeneric%2Bikea-klippbok-leak-detector.yaml) |
+| Shelly 2.5PM pulsanti virtuali | [File YAML](https://raw.githubusercontent.com/napalmz/ha-blueprints/main/blueprints/generic/shelly-2.5PM-switch-virtual-buttons.yaml) | [Importa in HA](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fraw.githubusercontent.com%2Fnapalmz%2Fha-blueprints%2Fmain%2Fblueprints%2Fgeneric%2Fshelly-2.5PM-switch-virtual-buttons.yaml) |
+
 ## Note rapide
 
 - Le blueprint nella cartella `controllers` emettono eventi custom `uhb_controller_event`.
