@@ -1,0 +1,260 @@
+blueprint:
+  name: Shelly 2.5PM - Emulazione gesti su due pulsanti
+  description: >
+    Associa sequenze di azioni a single, long, double e triple per due
+    entità evento. Double e triple sono riconosciuti contando gli eventi
+    single entro una finestra temporale. Non usa helper; gestisce un
+    gesto alla volta, quindi evita di premere entrambi i pulsanti durante
+    la finestra di riconoscimento.
+  domain: automation
+  author: napalmz
+  source_url: https://github.com/napalmz/ha-blueprints/blob/main/blueprints/generic/shelly-2.5PM-switch-virtual-buttons.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+
+  input:
+    evento_alza:
+      name: Evento pulsante ALZA
+      selector:
+        entity:
+          domain: event
+
+    evento_abbassa:
+      name: Evento pulsante ABBASSA
+      selector:
+        entity:
+          domain: event
+
+    finestra_click:
+      name: Intervallo massimo tra i click
+      description: >
+        Attesa dopo una pressione breve per distinguere single,
+        double e triple.
+      default: 0.8
+      selector:
+        number:
+          min: 0.3
+          max: 2
+          step: 0.1
+          unit_of_measurement: seconds
+          mode: slider
+
+    alza_single:
+      name: Pressione singola breve (ALZA)
+      default: []
+      selector:
+        action: {}
+    alza_long:
+      name: Pressione lunga (ALZA)
+      default: []
+      selector:
+        action: {}
+    alza_double:
+      name: Doppia pressione (ALZA)
+      default: []
+      selector:
+        action: {}
+    alza_triple:
+      name: Tripla pressione (ALZA)
+      default: []
+      selector:
+        action: {}
+
+    abbassa_single:
+      name: Pressione singola breve (ABBASSA)
+      default: []
+      selector:
+        action: {}
+    abbassa_long:
+      name: Pressione lunga (ABBASSA)
+      default: []
+      selector:
+        action: {}
+    abbassa_double:
+      name: Doppia pressione (ABBASSA)
+      default: []
+      selector:
+        action: {}
+    abbassa_triple:
+      name: Tripla pressione (ABBASSA)
+      default: []
+      selector:
+        action: {}
+
+mode: single
+max_exceeded: silent
+
+triggers:
+  - trigger: state
+    entity_id: !input evento_alza
+    to: single
+    id: alza_single
+
+  - trigger: state
+    entity_id: !input evento_alza
+    to: long
+    id: alza_long
+
+  - trigger: state
+    entity_id: !input evento_abbassa
+    to: single
+    id: abbassa_single
+
+  - trigger: state
+    entity_id: !input evento_abbassa
+    to: long
+    id: abbassa_long
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: alza_long
+        sequence: !input alza_long
+
+      - conditions:
+          - condition: trigger
+            id: abbassa_long
+        sequence: !input abbassa_long
+
+      - conditions:
+          - condition: trigger
+            id: alza_single
+        sequence:
+          - wait_for_trigger:
+              - trigger: state
+                entity_id: !input evento_alza
+                to: single
+                id: alza_second_single
+
+              - trigger: state
+                entity_id: !input evento_alza
+                to: long
+                id: alza_long_durante_attesa
+            timeout:
+              seconds: !input finestra_click
+            continue_on_timeout: true
+
+          - choose:
+              - conditions:
+                  - condition: template
+                    value_template: "{{ wait.trigger is none }}"
+                sequence: !input alza_single
+
+              - conditions:
+                  - condition: template
+                    value_template: >
+                      {{ wait.trigger is not none
+                         and wait.trigger.id == 'alza_long_durante_attesa' }}
+                sequence: !input alza_long
+
+              - conditions:
+                  - condition: template
+                    value_template: >
+                      {{ wait.trigger is not none
+                         and wait.trigger.id == 'alza_second_single' }}
+                sequence:
+                  - wait_for_trigger:
+                      - trigger: state
+                        entity_id: !input evento_alza
+                        to: single
+                        id: alza_third_single
+
+                      - trigger: state
+                        entity_id: !input evento_alza
+                        to: long
+                        id: alza_long_durante_seconda_attesa
+                    timeout:
+                      seconds: !input finestra_click
+                    continue_on_timeout: true
+
+                  - choose:
+                      - conditions:
+                          - condition: template
+                            value_template: "{{ wait.trigger is none }}"
+                        sequence: !input alza_double
+
+                      - conditions:
+                          - condition: template
+                            value_template: >
+                              {{ wait.trigger is not none
+                                 and wait.trigger.id == 'alza_long_durante_seconda_attesa' }}
+                        sequence: !input alza_long
+
+                      - conditions:
+                          - condition: template
+                            value_template: >
+                              {{ wait.trigger is not none
+                                 and wait.trigger.id == 'alza_third_single' }}
+                        sequence: !input alza_triple
+
+      - conditions:
+          - condition: trigger
+            id: abbassa_single
+        sequence:
+          - wait_for_trigger:
+              - trigger: state
+                entity_id: !input evento_abbassa
+                to: single
+                id: abbassa_second_single
+
+              - trigger: state
+                entity_id: !input evento_abbassa
+                to: long
+                id: abbassa_long_durante_attesa
+            timeout:
+              seconds: !input finestra_click
+            continue_on_timeout: true
+
+          - choose:
+              - conditions:
+                  - condition: template
+                    value_template: "{{ wait.trigger is none }}"
+                sequence: !input abbassa_single
+
+              - conditions:
+                  - condition: template
+                    value_template: >
+                      {{ wait.trigger is not none
+                         and wait.trigger.id == 'abbassa_long_durante_attesa' }}
+                sequence: !input abbassa_long
+
+              - conditions:
+                  - condition: template
+                    value_template: >
+                      {{ wait.trigger is not none
+                         and wait.trigger.id == 'abbassa_second_single' }}
+                sequence:
+                  - wait_for_trigger:
+                      - trigger: state
+                        entity_id: !input evento_abbassa
+                        to: single
+                        id: abbassa_third_single
+
+                      - trigger: state
+                        entity_id: !input evento_abbassa
+                        to: long
+                        id: abbassa_long_durante_seconda_attesa
+                    timeout:
+                      seconds: !input finestra_click
+                    continue_on_timeout: true
+
+                  - choose:
+                      - conditions:
+                          - condition: template
+                            value_template: "{{ wait.trigger is none }}"
+                        sequence: !input abbassa_double
+
+                      - conditions:
+                          - condition: template
+                            value_template: >
+                              {{ wait.trigger is not none
+                                 and wait.trigger.id == 'abbassa_long_durante_seconda_attesa' }}
+                        sequence: !input abbassa_long
+
+                      - conditions:
+                          - condition: template
+                            value_template: >
+                              {{ wait.trigger is not none
+                                 and wait.trigger.id == 'abbassa_third_single' }}
+                        sequence: !input abbassa_triple
