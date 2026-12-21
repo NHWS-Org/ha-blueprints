@@ -85,24 +85,36 @@ mode: single
 max_exceeded: silent
 
 triggers:
-  - trigger: state
-    entity_id: !input evento_alza
-    to: single
+  - trigger: event.received
+    target:
+      entity_id: !input evento_alza
+    options:
+      event_type:
+        - single
     id: alza_single
 
-  - trigger: state
-    entity_id: !input evento_alza
-    to: long
+  - trigger: event.received
+    target:
+      entity_id: !input evento_alza
+    options:
+      event_type:
+        - long
     id: alza_long
 
-  - trigger: state
-    entity_id: !input evento_abbassa
-    to: single
+  - trigger: event.received
+    target:
+      entity_id: !input evento_abbassa
+    options:
+      event_type:
+        - single
     id: abbassa_single
 
-  - trigger: state
-    entity_id: !input evento_abbassa
-    to: long
+  - trigger: event.received
+    target:
+      entity_id: !input evento_abbassa
+    options:
+      event_type:
+        - long
     id: abbassa_long
 
 actions:
@@ -122,14 +134,20 @@ actions:
             id: alza_single
         sequence:
           - wait_for_trigger:
-              - trigger: state
-                entity_id: !input evento_alza
-                to: single
+              - trigger: event.received
+                target:
+                  entity_id: !input evento_alza
+                options:
+                  event_type:
+                    - single
                 id: alza_second_single
 
-              - trigger: state
-                entity_id: !input evento_alza
-                to: long
+              - trigger: event.received
+                target:
+                  entity_id: !input evento_alza
+                options:
+                  event_type:
+                    - long
                 id: alza_long_durante_attesa
             timeout:
               seconds: !input finestra_click
@@ -155,14 +173,20 @@ actions:
                          and wait.trigger.id == 'alza_second_single' }}
                 sequence:
                   - wait_for_trigger:
-                      - trigger: state
-                        entity_id: !input evento_alza
-                        to: single
+                      - trigger: event.received
+                        target:
+                          entity_id: !input evento_alza
+                        options:
+                          event_type:
+                            - single
                         id: alza_third_single
 
-                      - trigger: state
-                        entity_id: !input evento_alza
-                        to: long
+                      - trigger: event.received
+                        target:
+                          entity_id: !input evento_alza
+                        options:
+                          event_type:
+                            - long
                         id: alza_long_durante_seconda_attesa
                     timeout:
                       seconds: !input finestra_click
@@ -193,14 +217,20 @@ actions:
             id: abbassa_single
         sequence:
           - wait_for_trigger:
-              - trigger: state
-                entity_id: !input evento_abbassa
-                to: single
+              - trigger: event.received
+                target:
+                  entity_id: !input evento_abbassa
+                options:
+                  event_type:
+                    - single
                 id: abbassa_second_single
 
-              - trigger: state
-                entity_id: !input evento_abbassa
-                to: long
+              - trigger: event.received
+                target:
+                  entity_id: !input evento_abbassa
+                options:
+                  event_type:
+                    - long
                 id: abbassa_long_durante_attesa
             timeout:
               seconds: !input finestra_click
@@ -226,14 +256,20 @@ actions:
                          and wait.trigger.id == 'abbassa_second_single' }}
                 sequence:
                   - wait_for_trigger:
-                      - trigger: state
-                        entity_id: !input evento_abbassa
-                        to: single
+                      - trigger: event.received
+                        target:
+                          entity_id: !input evento_abbassa
+                        options:
+                          event_type:
+                            - single
                         id: abbassa_third_single
 
-                      - trigger: state
-                        entity_id: !input evento_abbassa
-                        to: long
+                      - trigger: event.received
+                        target:
+                          entity_id: !input evento_abbassa
+                        options:
+                          event_type:
+                            - long
                         id: abbassa_long_durante_seconda_attesa
                     timeout:
                       seconds: !input finestra_click

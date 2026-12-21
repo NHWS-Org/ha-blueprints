@@ -14,7 +14,8 @@ Collezione di blueprint per automazioni Home Assistant, organizzate per categori
     │   ├── ikea-e2489-matter.yaml
     │   └── ikea-e2490-matter.yaml
     ├── generic
-    │   └── ikea-klippbok-leak-detector.yaml
+    │   ├── ikea-klippbok-leak-detector.yaml
+    │   └── shelly-2.5PM-switch-virtual-buttons.yaml
     └── hooks
         ├── hook-uhb-cover.yaml
         ├── hook-uhb-light.yaml
@@ -54,6 +55,11 @@ Collezione di blueprint per automazioni Home Assistant, organizzate per categori
   Monitora sensori leakage, invia notifiche su bagnato e rientro.
   Include finestra rientro configurabile (1-30 minuti), notifiche mobile opzionali,
   messaggi personalizzabili e azioni personalizzate su bagnato/asciutto.
+
+- `blueprints/generic/shelly-2.5PM-switch-virtual-buttons.yaml`  
+  🖲️ Shelly 2.5PM - Emulazione gesti su due pulsanti  
+  Associa azioni a pressione singola, lunga, doppia e tripla su due entità evento.
+  Riconosce doppie e triple pressioni entro una finestra temporale configurabile.
 
 ## Note rapide
 
